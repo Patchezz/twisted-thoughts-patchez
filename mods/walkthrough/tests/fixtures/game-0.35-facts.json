@@ -1,0 +1,27 @@
+{
+ "game_version": "0.35",
+ "menus_total": 473,
+ "choices": 1283,
+ "cheat_stats": [
+  "richard_argent",
+  "nb_choix",
+  "per",
+  "hard_love",
+  "max_love",
+  "dom"
+ ],
+ "cheat_rels": [
+  "rosie_rel",
+  "mia_rel",
+  "joyce_rel",
+  "emilie_rel",
+  "elise_rel",
+  "kate_rel",
+  "anna_rel",
+  "bao_rel",
+  "leroy_rel",
+  "mindy_rel",
+  "natalia_rel",
+  "casal_rel"
+ ]
+}

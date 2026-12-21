@@ -1,0 +1,90 @@
+[build-system]
+requires = ["uv_build>=0.9,<0.14"]
+build-backend = "uv_build"
+
+[project]
+name = "twistedthoughts"
+version = "0.35"
+description = "Twisted Thoughts mods (Walkthrough Mod, Cheat Mod): build tooling"
+requires-python = ">=3.15"
+dependencies = [
+    "jinja2",
+    "markdown",
+    "playwright",
+]
+
+[project.scripts]
+tt-build = "twistedthoughts.site.build_site:main"
+tt-package = "twistedthoughts.release.package:main"
+tt-release = "twistedthoughts.release.release:main"
+tt-notes = "twistedthoughts.release.notes:main"
+tt-credits = "twistedthoughts.credits:main"
+tt-verify = "twistedthoughts.verify:main"
+tt-gen = "twistedthoughts.gen.build_data:main"
+tt-gamecheck = "twistedthoughts.gamecheck:main"
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "ruff",
+    "types-markdown",
+    "mypy>=2.4.1",
+    "pyrefly>=1.5.3",
+    "pytest-xdist>=3.9.0",
+    "filelock>=4.5.2",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py315"
+src = ["src", "tests"]
+extend-exclude = ["dist", "public"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F", "I", "UP", "B", "SIM", "C4", "RUF", "PTH", "N", "PL", "PERF",
+    "FURB", "RET", "PIE", "TC", "ISC", "A", "ARG", "ERA", "LOG", "G", "S", "ANN",
+    "TID",
+]
+ignore = ["PLR2004", "PLR0913", "S603", "S607", "S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S", "PLR", "ARG"]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"__future__.annotations".msg = "Not needed on Python 3.14+ (PEP 649/749)"
+
+[tool.ruff.format]
+docstring-code-format = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "mods"]
+markers = [
+    "game: boots the real game (needs TT_GAME_DIR or mods/<mod>/tests/local.toml)",
+    "site: opens the built page in a browser (needs Chromium)",
+]
+# Parallel by default; tests of one xdist_group run in one worker (loadgroup). A -m on
+# the command line replaces the marker filter below, e.g. `pytest -m site`.
+# importlib mode: the two mods may both have a tests/conftest.py and test_game.py.
+addopts = "-n auto --maxprocesses 6 --dist loadgroup --import-mode=importlib -m 'not game and not site'"
+
+[tool.mypy]
+strict = true
+python_version = "3.15"
+files = ["src", "tests", "mods"]
+mypy_path = "src"
+explicit_package_bases = true
+warn_unreachable = true
+enable_error_code = [
+    "ignore-without-code",
+    "redundant-expr",
+    "truthy-bool",
+    "possibly-undefined",
+    "explicit-override",
+]
+
+[tool.pyrefly]
+preset = "strict"
+python-version = "3.15"
+project-includes = ["src", "tests", "mods"]
+search-path = ["src"]

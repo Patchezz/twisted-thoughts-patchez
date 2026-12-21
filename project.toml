@@ -1,0 +1,40 @@
+# One place for host-specific settings, the releasable components and the credits.
+# To publish on GitLab or Codeberg, change `release_base_url` and `site_url` only.
+[project]
+name = "TwistedThoughts"
+game = "Twisted Thoughts"
+release_base_url = "https://github.com/Patchezz/twisted-thoughts-patchez/releases/tag"
+site_url = "https://patchezz.github.io/twisted-thoughts-patchez/"
+maintainer = "Patchez"
+
+# Who is credited, in ONE place: `uv run tt-credits` rewrites CREDITS.md and the README
+# credits block from this table, and the site footer and release notes read it directly.
+# (`tt-release` refuses to release while an author is still the placeholder
+# `ORIGINAL_AUTHOR`.)
+[credits]
+game_author = "SpecialMind"
+game_url = "https://specialmind.itch.io/twisted-thoughts"
+game_thread_title = "Mind Control [Twisted Thoughts]"
+game_thread_url = "https://f95zone.to/threads/mind-control-twisted-thoughts-v0-35-specialmind.188539/"
+walkthrough_original_author = "md1993"
+walkthrough_original_url = "https://f95zone.to/threads/mind-control-twisted-thoughts-v0-35-specialmind.188539/post-22059033"
+cheat_original_author = "Sether0"
+cheat_original_url = "https://f95zone.to/threads/mind-control-twisted-thoughts-v0-35-specialmind.188539/post-16427680"
+
+# component id = tag prefix. `version_file` holds game_version + revision.
+# `dir` is the folder under mods/, `anchor` the id of its section on the site.
+[components.wtmod]
+title = "Walkthrough Mod"
+package_name = "WalkthroughMod"
+dir = "walkthrough"
+anchor = "walkthrough-mod"
+version_file = "mods/walkthrough/mod.toml"
+description = "Shows the effect of every choice right under it, with warnings about long-term consequences."
+
+[components.cheat]
+title = "Cheat Mod"
+package_name = "CheatMod"
+dir = "cheat"
+anchor = "cheat-mod"
+version_file = "mods/cheat/mod.toml"
+description = "An in-game editor for money, stats and modifiers, with an instant-recharge mind control switch."

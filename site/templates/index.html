@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ game }} mods</title>
+<link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#top">{{ game }} mods</a>
+  <nav aria-label="Sections">
+{% for s in sections %}    <a href="#{{ s.anchor }}">{{ s.title }}</a>
+{% endfor %}    <a href="#downloads">Downloads</a>
+    <a href="#credits">Credits</a>
+  </nav>
+</header>
+<script>document.documentElement.style.setProperty("--hdr", document.querySelector("header.top").offsetHeight + "px");</script>
+<main>
+<div class="cover" id="top">
+  <h1>{{ game }} mods</h1>
+  <p class="byline">for game version {{ game_version }}</p>
+</div>
+<div class="intro">
+  <p>Two small mods for the game <b>{{ game }}</b> by <b>{{ game_author }}</b>
+  (<a href="{{ thread_url }}">f95zone thread</a>):
+  {% for s in sections %}<a href="#{{ s.anchor }}">{{ s.title }}</a>{% if not loop.last %} and {% endif %}{% endfor %}.
+  Each one is a patch file you drop into the game's <code>game</code> folder; nothing of
+  the game is replaced, and deleting the files removes the mod.
+  They are fan-made and not made by the game's developer.</p>
+</div>
+{% for s in sections %}
+<section class="chap" id="{{ s.anchor }}">
+<h2 class="chapter">{{ s.title }}</h2>
+<p class="ver">version {{ s.version }}</p>
+{{ s.html }}
+</section>
+{% endfor %}
+<section class="chap" id="downloads">
+<h2 class="chapter">Downloads</h2>
+<p class="intro">Each mod is versioned as <code>&lt;game version&gt;-r&lt;N&gt;</code>: the game
+version it was checked against, and a revision number that goes up when a release is
+fixed. Extract the zip into the game's main folder.</p>
+<h3>Both mods in one zip (recommended)</h3>
+<p><a id="download-all" href="{{ combined.url }}"><b>{{ combined.file }}</b></a><br>
+<span class="muted">{{ combined.contents }}. They work together and you can switch each
+one off in game.</span></p>
+<h3>Or download them separately</h3>
+<table>
+<tr><th>Mod</th><th>Version</th><th>What it is</th><th>Download</th></tr>
+{% for d in downloads %}<tr><td><b>{{ d.title }}</b></td><td>{{ d.version }}</td><td>{{ d.description }}</td>
+<td><a href="{{ d.file_url }}">{{ d.file }}</a><br><a class="muted" href="{{ d.url }}">release page ({{ d.tag }})</a></td></tr>
+{% endfor %}</table>
+<p class="muted">Older and newer versions are on the <a href="{{ releases_url }}">releases page</a>.</p>
+</section>
+<section class="chap" id="credits">
+<h2 class="chapter">Credits</h2>
+<ul>
+{% for line in credits %}<li>{{ line }}</li>
+{% endfor %}</ul>
+<p class="muted">If you are one of the original authors and want something changed or removed,
+please <a href="{{ issues_url }}">open an issue</a>.</p>
+</section>
+</main>
+<footer>
+{% for line in credits %}<p>{{ line }}</p>
+{% endfor %}<p>Mods by {{ maintainer }}.</p>
+</footer>
+</body>
+</html>

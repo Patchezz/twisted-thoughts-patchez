@@ -1,0 +1,13 @@
+CLAUDE.local.md
+.claude/
+public/
+dist/
+__pycache__/
+.venv/
+work/
+pytest-tmp/
+.cache/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+mods/*/tests/local.toml

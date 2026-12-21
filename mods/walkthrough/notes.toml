@@ -1,0 +1,254 @@
+# Plain-English notes on story flags, shown in the Walkthrough Mod's details panel.
+# One entry per flag value the game script sets (var = value). A note that starts with
+# "BIG BRANCH" also adds the BIG BRANCH tag under the choice. [Name] is replaced in game
+# with the character name the player chose. Notes first written by md1993 for v0.3.
+
+[[note]]
+var = "elise_dissuaded"
+val = "true"
+text = "[Elise] skips sleeping with [Steve] that night. Changes the Elise/Steve story on Days 2-3; she'll ask you why."
+
+[[note]]
+var = "elise_warned"
+val = "true"
+text = "[Elise] sleeps with [Steve] anyway and thinks you're meddling (Days 2-3)."
+
+[[note]]
+var = "elise_loved"
+val = "true"
+text = "You confessed love to [Elise]. Starts the Elise romance thread; on Day 5 your texts go to Elise instead of [Rosie]."
+
+[[note]]
+var = "rosie_room"
+val = "true"
+text = "Starts things with [Rosie]: she treats you as almost-boyfriend over Days 1-2."
+
+[[note]]
+var = "rosie_room"
+val = "false"
+text = "[Rosie] feels you got her hopes up and dropped her (Day 2)."
+
+[[note]]
+var = "rosie_kiss"
+val = "true"
+text = "You kissed [Rosie]; referenced later."
+
+[[note]]
+var = "scene13"
+val = "porno"
+text = "[Kate] catches you watching porn; brought up on Days 2, 3 and 8."
+
+[[note]]
+var = "mia_lesb_ok"
+val = "true"
+text = "Supporting [Mia] coming out: she opens up to you; warmer Mia dialogue and Mia/Emilie scenes on Days 3-4."
+
+[[note]]
+var = "mia_lesb_ok"
+val = "false"
+text = "[Mia] feels less supported; cooler Mia dialogue on Days 3-4."
+
+[[note]]
+var = "elise_blowjob"
+val = "true"
+text = "Locker-room scene with [Elise] went all the way; referenced through Days 2-8."
+
+[[note]]
+var = "elise_tell"
+val = "true"
+text = "[Elise] tells [Rosie] what happened in the locker room; changes Rosie/Elise scenes on Days 2-6."
+
+[[note]]
+var = "date_elise"
+val = "false"
+text = "BIG BRANCH: you leave with [Rosie]; the Day 2 cinema date is with Rosie."
+
+[[note]]
+var = "date_elise"
+val = "true"
+text = "BIG BRANCH: the Day 2 cinema date is with [Elise], not [Rosie]. Changes many scenes on Days 2-6."
+
+[[note]]
+var = "mind_rosie"
+val = "2"
+text = "[Rosie] puts YOUR desires first. Most obedient Rosie path; unlocks the most Rosie content on Days 3-5."
+
+[[note]]
+var = "mind_rosie"
+val = "0"
+text = "No power on [Rosie]: she stays herself. Some later Rosie scenes then need Rosie relationship above 90."
+
+[[note]]
+var = "mind_rosie"
+val = "1"
+text = "[Rosie] follows her own desires freely. Middle path: opens Rosie content without making her obedient."
+
+[[note]]
+var = "endscene028"
+val = "no_sexe"
+text = "How the Day 2 cinema scene ended; referenced on Days 2-6."
+
+[[note]]
+var = "endscene028"
+val = "ejac_main"
+text = "How the Day 2 cinema scene ended; referenced on Days 2-6."
+
+[[note]]
+var = "endscene028"
+val = "rapide"
+text = "How the Day 2 cinema scene ended; referenced on Days 2-6."
+
+[[note]]
+var = "endscene028"
+val = "ejac_bouche"
+text = "How the Day 2 cinema scene ended; referenced on Days 2-6."
+
+[[note]]
+var = "endscene028"
+val = "denial"
+text = "How the Day 2 cinema scene ended; referenced on Days 2-6."
+
+[[note]]
+var = "kate_not_allowed"
+val = "true"
+text = "Power blocks [Kate]'s relationship with [Jay]; opens Kate content with you on Days 5-7."
+
+[[note]]
+var = "emilie_forget_rosie"
+val = "true"
+text = "Power on [Emilie]: she backs off [Rosie], clearing the way for you with Rosie at the party (Day 3)."
+
+[[note]]
+var = "elise_reserved"
+val = "true"
+text = "Power on [Elise]: she only wants you. Unlocks extra Elise scenes on Days 3-6."
+
+[[note]]
+var = "rosie_home"
+val = "false"
+text = "[Rosie] does not sleep over after the party (changes Day 4 morning)."
+
+[[note]]
+var = "emilie_home"
+val = "false"
+text = "[Emilie] does not come home with you after the party."
+
+[[note]]
+var = "s40a_mia_stop"
+val = "true"
+text = "Stopping [Mia] at the party changes what [Lenny]'s video shows on Day 5."
+
+[[note]]
+var = "emilie_home"
+val = "true"
+text = "[Emilie] comes home with you after the party: extra Day 4 morning scenes with her."
+
+[[note]]
+var = "jay_kate"
+val = "true"
+text = "Keeps [Jay] and [Kate] together. Their scenes change on Days 4-8; on Day 6 the story follows Jay."
+
+[[note]]
+var = "jay_kate"
+val = "false"
+text = "[Jay] and [Kate] drift apart. On Day 6 the story follows Kate instead; her later scenes differ."
+
+[[note]]
+var = "scene051mia"
+val = "parti"
+text = "What happened with [Mia] on Day 4 afternoon; changes the Day 4 evening scene."
+
+[[note]]
+var = "scene051mia"
+val = "mast_porte"
+text = "What happened with [Mia] on Day 4 afternoon; changes the Day 4 evening scene."
+
+[[note]]
+var = "scene051mia"
+val = "recale"
+text = "What happened with [Mia] on Day 4 afternoon; changes the Day 4 evening scene."
+
+[[note]]
+var = "scene051mia"
+val = "vue"
+text = "What happened with [Mia] on Day 4 afternoon; changes the Day 4 evening scene."
+
+[[note]]
+var = "joyce_protected"
+val = "true"
+text = "You stop [Joyce] from prostituting herself; changes her Day 6 police/thief storyline."
+
+[[note]]
+var = "richard_cadeau"
+val = "0"
+text = "No gift bought: the toy options with [Mia] on Day 6 stay locked."
+
+[[note]]
+var = "richard_cadeau"
+val = "1"
+text = "Which sex-shop gift you buy: used on Day 4, and lets you use the toy with [Mia] on Day 6. Buying nothing locks those toy options."
+
+[[note]]
+var = "richard_cadeau"
+val = "2"
+text = "Which sex-shop gift you buy: used on Day 4, and lets you use the toy with [Mia] on Day 6. Buying nothing locks those toy options."
+
+[[note]]
+var = "richard_cadeau"
+val = "3"
+text = "Which sex-shop gift you buy: used on Day 4, and lets you use the toy with [Mia] on Day 6. Buying nothing locks those toy options."
+
+[[note]]
+var = "richard_cadeau"
+val = "4"
+text = "Which sex-shop gift you buy: used on Day 4, and lets you use the toy with [Mia] on Day 6. Buying nothing locks those toy options."
+
+[[note]]
+var = "mia_sage"
+val = "true"
+text = "[Mia] stays restrained; fewer intimate moments with her on Days 4-7."
+
+[[note]]
+var = "emilie_slave"
+val = "true"
+text = "BIG BRANCH: [Emilie] becomes your obedient 'girlfriend'. Days 5-6 Emilie scenes follow the slave path."
+
+[[note]]
+var = "emilie_slave"
+val = "false"
+text = "BIG BRANCH: [Emilie] stays in charge; on Day 6 YOU end up as her slave instead."
+
+[[note]]
+var = "rosie_here"
+val = "true"
+text = "[Rosie] is at your place on Day 6; changes who's around."
+
+[[note]]
+var = "emilie_here"
+val = "true"
+text = "[Emilie] is at your place on Day 6; changes who's around."
+
+[[note]]
+var = "openmind_mia"
+val = "true"
+text = "Power on [Mia]: removes her inhibitions. Most later Mia options unlock even without Mia above 90."
+
+[[note]]
+var = "mia_sextoyed"
+val = "true"
+text = "Toy scene with [Mia] happened; unlocks hotter Mia moments on Day 8."
+
+[[note]]
+var = "kate_mind"
+val = "1"
+text = "Power on [Kate]: changes her Day 7-8 reactions. Note: the Day 6 'go to the parents' room' option needs Kate NOT mind-controlled."
+
+[[note]]
+var = "mia_fucked"
+val = "true"
+text = "You slept with [Mia]; unlocks more intimate Mia moments on Days 7-8."
+
+[[note]]
+var = "rosie_plug"
+val = "true"
+text = "Unlocks the plug branch in several Day 8 scenes with [Elise]."
