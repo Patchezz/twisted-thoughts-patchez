@@ -1,1 +1,1 @@
-"""Twisted Thoughts mods: release tooling, site build and game checks."""
+"""Twisted Thoughts mods: release tooling and game checks."""

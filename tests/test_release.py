@@ -1,12 +1,14 @@
 """Versions, tags, credits and the release flow's pure parts."""
 
+import re
 import subprocess
 lazy from pathlib import Path
 
 import pytest
 
 from twistedthoughts import credits as credits_mod
-from twistedthoughts.release import common, fingerprint, notes, release
+from twistedthoughts.paths import ROOT
+from twistedthoughts.release import common, fingerprint, notes, package, release
 
 
 def test_versions_are_game_version_dash_revision() -> None:
@@ -125,3 +127,41 @@ def test_previous_reads_the_fingerprint_from_the_tag(tmp_path: Path) -> None:
 def test_bbcode_links_with_bold_text() -> None:
     out = common.markdown_to_bbcode("by [**Sether0**](https://x.org/p) here")
     assert out == "by [URL=https://x.org/p][B]Sether0[/B][/URL] here"
+
+
+def test_readme_links_are_https_or_relative_and_nothing_points_at_a_site() -> None:
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert "github.io" not in text
+    for url in re.findall(r"\]\(([^)\s]+)\)", text):
+        assert url.startswith(("https://", "#")) or (ROOT / url).exists(), url
+
+
+def test_readme_has_the_download_links_and_the_install_section() -> None:
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert text.index("## Download") < text.index("## Install")
+    block = text.split("<!-- downloads:start -->")[1].split("<!-- downloads:end -->")[0]
+    assert common.combined_url() in block
+    assert block.index(common.combined_zip_name()) < block.index(
+        common.zip_name("wtmod")
+    )
+    for cid in common.component_ids():
+        assert common.asset_url(cid, common.zip_name(cid)) in block
+    for title in ("Walkthrough Mod", "Cheat Mod"):
+        assert f"## {title}" in text
+
+
+def test_nothing_in_the_repo_text_mentions_a_github_pages_site() -> None:
+    for path in (
+        "project.toml",
+        "CLAUDE.md",
+        "CREDITS.md",
+        "docs/agents/releases.md",
+        ".github/workflows/publish.yml",
+    ):
+        assert "github.io" not in (ROOT / path).read_text(encoding="utf-8"), path
+    assert "github.io" not in "\n".join(
+        notes.markdown(c) for c in common.component_ids()
+    )
+    for cid in common.component_ids():
+        assert "github.io" not in package.readme_txt(cid)
+    assert "github.io" not in package.combined_readme()

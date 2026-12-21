@@ -1,4 +1,4 @@
-"""Shared helpers for the site build, the release tooling and the packager."""
+"""Shared helpers for the release tooling and the packager."""
 
 import re
 import tomllib
@@ -16,7 +16,6 @@ class Component(TypedDict):
     title: str
     package_name: str
     dir: str
-    anchor: str
     version_file: str
     description: NotRequired[str]
 
@@ -25,7 +24,7 @@ class ProjectInfo(TypedDict):
     name: str
     game: str
     release_base_url: str
-    site_url: str
+    repo_url: str
     maintainer: str
 
 

@@ -34,7 +34,7 @@ def bbcode(component: str) -> str:
     """The f95 post of one component."""
     comp = common.project()["components"][component]
     version = common.read_version(component)
-    site = common.project()["project"]["site_url"]
+    repo = common.project()["project"]["repo_url"]
     credits_bb = "\n".join(
         f"[*]{common.markdown_to_bbcode(line)}"
         for line in common.credit_lines(component)
@@ -46,7 +46,7 @@ def bbcode(component: str) -> str:
         f"[B]Game version[/B]: {version['game_version']}\n\n"
         f"[B]Get it[/B]\n[LIST]\n"
         f"[*]Download: [URL={common.release_url(component)}]this release[/URL]\n"
-        f"[*]Details: [URL]{site}#{comp['anchor']}[/URL]\n[/LIST]\n\n"
+        f"[*]Details and issues: [URL]{repo}[/URL]\n[/LIST]\n\n"
         f"Both mods in one zip: {common.combined_zip_name()} (on the release page).\n\n"
         f"[B]Credits[/B]\n[LIST]\n{credits_bb}\n[/LIST]\n"
     )

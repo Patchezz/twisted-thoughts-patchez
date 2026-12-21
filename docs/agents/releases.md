@@ -11,13 +11,12 @@
   dev); it first runs `tt-verify` on the tree unless that tree already passed
   (`--skip-verify` to skip). Push `main` and the new tags together:
   `git push --atomic origin main <tags>`. `publish.yml` then tests, packages every
-  tagged component, and creates their releases only if all of them succeeded; Pages
-  deploys once the repo is public.
+  tagged component, and creates their releases only if all of them succeeded.
 - The main download is ONE zip with both mods,
   `TwistedThoughts-Mods-<game version>-wtmod-r<N>-cheat-r<M>.zip` (`tt-package combined`);
   `publish.yml` attaches it, built from the current versions of both mods, to every
-  release whichever components are tagged. The page links it through
-  `releases/latest/download/`. The two mods must never ship a file with the same path
+  release whichever components are tagged. The README links it through
+  `releases/latest/download/` (`tt-release` refreshes the link when it bumps). The two mods must never ship a file with the same path
   (`combined_files` raises, and a test checks it). The split per-mod zips stay.
 - Release notes need no hand-written changelog: `tt-notes [component] [--bbcode]`
   generates them (and the f95 post) from `project.toml`, with the credits.

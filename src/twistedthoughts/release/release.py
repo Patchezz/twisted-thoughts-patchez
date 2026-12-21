@@ -26,6 +26,7 @@ import subprocess
 import sys
 lazy from pathlib import Path
 
+from twistedthoughts import credits as credits_mod
 from twistedthoughts import verified
 from twistedthoughts.paths import ROOT
 from twistedthoughts.release import common, fingerprint
@@ -160,6 +161,8 @@ def bump(component: str, bump_rev: bool, game_version: str | None) -> list[str]:
     )
     path.write_text(text, encoding="utf-8", newline="\n")
     files = [path.relative_to(ROOT).as_posix()]
+    credits_mod.write_all()  # the README's download links carry the versions
+    files += ["README.md", "CREDITS.md"]
     if game_version:  # pyproject follows the game version
         py = ROOT / "pyproject.toml"
         py.write_text(

@@ -36,7 +36,7 @@ HEADER = """Twisted Thoughts - {title} {version}
 INSTALL: extract this zip into the game's main folder (where the game's program
 is). The files go into its game folder. Delete them there to uninstall.
 
-Online page and downloads: {site}
+Downloads, details and issues: {repo}
 """
 
 
@@ -77,7 +77,7 @@ def readme_txt(component: str) -> str:
         title=comp["title"],
         version=common.version_string(component),
         game_version=version["game_version"],
-        site=common.project()["project"]["site_url"],
+        repo=common.project()["project"]["repo_url"],
     )
     return f"{head}\n{body}\nCREDITS\n-------\n{credits_txt}\n"
 
@@ -102,7 +102,7 @@ def combined_readme() -> str:
                 for c in common.component_ids()
             ),
             game_version=common.combined_game_version(),
-            site=cfg["project"]["site_url"],
+            repo=cfg["project"]["repo_url"],
         )
     ]
     for cid in common.component_ids():

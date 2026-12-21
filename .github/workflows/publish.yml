@@ -2,9 +2,7 @@ name: publish
 # One run per release commit on main (tt-release writes one commit per release and tags
 # it; push main and the tags together with `git push --atomic`). Order:
 #   tests -> package EVERY component tagged on the commit -> only if all succeeded,
-#   create all their GitHub releases -> deploy Pages (skipped while the repo is private).
-# After making the repo public, enable Pages (source: GitHub Actions) and run this
-# workflow by hand (`gh workflow run publish`): existing releases are skipped.
+#   create all their GitHub releases.
 # A component never gets released on its own if another one of the same commit failed.
 on:
   push:
@@ -38,9 +36,7 @@ jobs:
         run: |
           tags="$(git tag --points-at HEAD --list '*/v*' | tr '\n' ' ' | sed 's/ *$//')"
           echo "tags=$tags" >> "$GITHUB_OUTPUT"
-          echo "release tags: ${tags:-none (site only)}"
-      - name: Build the page into public/
-        run: uv run tt-build
+          echo "release tags: ${tags:-none}"
       - name: Package every tagged component (all must succeed)
         env:
           TAGS: ${{ steps.tags.outputs.tags }}
@@ -64,9 +60,6 @@ jobs:
             dist/
             notes/
           if-no-files-found: error
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: public
 
   release:
     needs: package
@@ -93,7 +86,7 @@ jobs:
           }
           for tag in $TAGS; do
             if gh release view "$tag" > /dev/null 2>&1; then
-              echo "$tag is already released (re-run, e.g. to deploy Pages): skipped"
+              echo "$tag is already released (re-run): skipped"
               continue
             fi
             component="${tag%%/v*}"
@@ -106,19 +99,3 @@ jobs:
             made+=("$tag")
           done
           echo "released: ${made[*]}"
-
-  pages:
-    needs: package
-    if: github.event.repository.visibility == 'public'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/configure-pages@v6
-      - id: deployment
-        uses: actions/deploy-pages@v5

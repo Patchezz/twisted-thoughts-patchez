@@ -1,10 +1,13 @@
-"""Write CREDITS.md and the README credits block from project.toml's `[credits]`.
+"""Write CREDITS.md and the generated README blocks from project.toml.
 
-    uv run tt-credits           # rewrite both files
+    uv run tt-credits           # rewrite the files
     uv run tt-credits --check   # fail if they are out of date (part of tt-verify)
 
-The names live in ONE place (project.toml). The README holds its credits between the
-markers `<!-- credits:start -->` and `<!-- credits:end -->`.
+The names live in ONE place (project.toml, `[credits]`). The README holds two generated
+blocks: its credits between `<!-- credits:start -->` and `<!-- credits:end -->`, and
+its download links (they carry the version in the file name) between
+`<!-- downloads:start -->` and `<!-- downloads:end -->`. `tt-release` refreshes them
+when it bumps a version.
 """
 
 import argparse
@@ -14,10 +17,6 @@ lazy from pathlib import Path
 
 from twistedthoughts.paths import ROOT
 from twistedthoughts.release import common
-
-START = "<!-- credits:start -->"
-END = "<!-- credits:end -->"
-BLOCK = re.compile(rf"{re.escape(START)}.*?{re.escape(END)}", re.DOTALL)
 
 
 def credits_md() -> str:
@@ -40,17 +39,6 @@ def credits_md() -> str:
             c["cheat_original_author"],
             c["cheat_original_url"],
         ),
-        (
-            "**Carlito** (the font of the site; Calibri-compatible)",
-            (
-                "Carlito Project Authors (Lukasz Dziedzic, Google), "
-                "SIL Open Font License 1.1"
-            ),
-            (
-                "https://github.com/googlefonts/carlito , licence: "
-                "`site/static/fonts/OFL.txt`"
-            ),
-        ),
     ]
     table = "\n".join(f"| {w} | **{a}** | {u or 'n/a'} |" for w, a, u in rows)
     return (
@@ -72,16 +60,38 @@ def credits_md() -> str:
     )
 
 
-def readme_block() -> str:
-    lines = "\n".join(f"- {line}" for line in common.credit_lines())
-    return f"{START}\n{lines}\n{END}"
+def credits_block() -> str:
+    return "\n".join(f"- {line}" for line in common.credit_lines())
+
+
+def downloads_block() -> str:
+    """The download links of the current versions (the combined zip first)."""
+    both = f"[{common.combined_zip_name()}]({common.combined_url()})"
+    rows = [f"- **Both mods in one zip (recommended):** {both}"]
+    cfg = common.project()["components"]
+    rows += [
+        f"- {cfg[c]['title']} alone ({common.version_string(c)}): "
+        f"[{common.zip_name(c)}]({common.asset_url(c, common.zip_name(c))})"
+        for c in common.component_ids()
+    ]
+    rows.append(f"- Older versions: [all releases]({common.releases_url()})")
+    return "\n".join(rows)
+
+
+def replace_block(text: str, name: str, body: str) -> str:
+    """`text` with what sits between `<!-- name:start -->` and `<!-- name:end -->`
+    replaced by `body`."""
+    start, end = f"<!-- {name}:start -->", f"<!-- {name}:end -->"
+    block = re.compile(f"{re.escape(start)}.*?{re.escape(end)}", re.DOTALL)
+    if not block.search(text):
+        raise SystemExit(f"README.md has no {start} ... {end} block")
+    return block.sub(lambda _m: f"{start}\n{body}\n{end}", text, count=1)
 
 
 def readme_text(current: str) -> str:
-    """`current` README text with its credits block refreshed."""
-    if not BLOCK.search(current):
-        raise SystemExit(f"README.md has no {START} ... {END} block")
-    return BLOCK.sub(lambda _m: readme_block(), current, count=1)
+    """`current` README text with its generated blocks refreshed."""
+    current = replace_block(current, "credits", credits_block())
+    return replace_block(current, "downloads", downloads_block())
 
 
 def targets() -> dict[Path, str]:
@@ -93,14 +103,18 @@ def targets() -> dict[Path, str]:
     }
 
 
+def write_all() -> None:
+    for p, text in targets().items():
+        p.write_text(text, encoding="utf-8", newline="\n")
+        print("wrote", p.name)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args(argv)
     if not a.check:
-        for p, text in targets().items():
-            p.write_text(text, encoding="utf-8", newline="\n")
-            print("wrote", p.name)
+        write_all()
         return 0
     stale = [
         p

@@ -1,10 +1,9 @@
 """Run every check in one go and print one line per check.
 
-`tt-verify` runs lint, types, all test tiers and the build check. `--quick` skips the
-slow tiers (site, game). A failing check prints the tail of its output.
-The checks run in parallel, and the slow tiers share ONE pytest run so the site is
-built once for all of them (session fixtures in tests/conftest.py). The game tier boots
-the real game from your own copy (TT_GAME_DIR or mods/<mod>/tests/local.toml).
+`tt-verify` runs lint, types, the default tests and the credits check; the full run adds
+the game tier. `--quick` skips it. A failing check prints the tail of its output.
+The game tier boots the real game from your own copy (TT_GAME_DIR or
+mods/<mod>/tests/local.toml).
 
 A full run that passes from a clean working tree appends that tree's hash to
 `<git dir>/verified-trees` (local, never committed), so a push hook can skip running
@@ -37,10 +36,9 @@ CHECKS: list[Check] = [
     Check("pyrefly", [UV, "run", "pyrefly", "check"]),
     Check("pytest", [UV, "run", "pytest", "-q"]),
     Check("tt-credits --check", [UV, "run", "tt-credits", "--check"]),
-    Check("tt-build --check", [UV, "run", "tt-build", "--check"]),
     Check(
-        "pytest site/game",
-        [UV, "run", "pytest", "-q", "-m", "site or game"],
+        "pytest game",
+        [UV, "run", "pytest", "-q", "-m", "game"],
         slow=True,
     ),
 ]
@@ -67,7 +65,7 @@ def run(check: Check) -> tuple[bool, str]:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--quick", action="store_true", help="skip the site and game tiers")
+    ap.add_argument("--quick", action="store_true", help="skip the game tier")
     args = ap.parse_args()
     checks = [c for c in CHECKS if not (args.quick and c.slow)]
     start = time.perf_counter()

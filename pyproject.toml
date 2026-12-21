@@ -7,14 +7,9 @@ name = "twistedthoughts"
 version = "0.35"
 description = "Twisted Thoughts mods (Walkthrough Mod, Cheat Mod): build tooling"
 requires-python = ">=3.15"
-dependencies = [
-    "jinja2",
-    "markdown",
-    "playwright",
-]
+dependencies = []
 
 [project.scripts]
-tt-build = "twistedthoughts.site.build_site:main"
 tt-package = "twistedthoughts.release.package:main"
 tt-release = "twistedthoughts.release.release:main"
 tt-notes = "twistedthoughts.release.notes:main"
@@ -27,11 +22,9 @@ tt-gamecheck = "twistedthoughts.gamecheck:main"
 dev = [
     "pytest",
     "ruff",
-    "types-markdown",
     "mypy>=2.4.1",
     "pyrefly>=1.5.3",
     "pytest-xdist>=3.9.0",
-    "filelock>=4.5.2",
 ]
 
 [tool.ruff]
@@ -61,12 +54,11 @@ docstring-code-format = true
 testpaths = ["tests", "mods"]
 markers = [
     "game: boots the real game (needs TT_GAME_DIR or mods/<mod>/tests/local.toml)",
-    "site: opens the built page in a browser (needs Chromium)",
 ]
 # Parallel by default; tests of one xdist_group run in one worker (loadgroup). A -m on
-# the command line replaces the marker filter below, e.g. `pytest -m site`.
+# the command line replaces the marker filter below, e.g. `pytest -m game`.
 # importlib mode: the two mods may both have a tests/conftest.py and test_game.py.
-addopts = "-n auto --maxprocesses 6 --dist loadgroup --import-mode=importlib -m 'not game and not site'"
+addopts = "-n auto --maxprocesses 6 --dist loadgroup --import-mode=importlib -m 'not game'"
 
 [tool.mypy]
 strict = true

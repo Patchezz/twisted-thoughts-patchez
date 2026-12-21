@@ -7,7 +7,6 @@ This repository continues the work of other people. Please credit them first.
 | **Twisted Thoughts** (the game; f95zone thread "Mind Control [Twisted Thoughts]") | **SpecialMind** | https://specialmind.itch.io/twisted-thoughts , https://f95zone.to/threads/mind-control-twisted-thoughts-v0-35-specialmind.188539/ |
 | **Walkthrough Mod** (original post, for game version 0.3) | **md1993** | https://f95zone.to/threads/mind-control-twisted-thoughts-v0-35-specialmind.188539/post-22059033 |
 | **Cheat Mod** (original post: MindControl cheat mod) | **Sether0** | https://f95zone.to/threads/mind-control-twisted-thoughts-v0-35-specialmind.188539/post-16427680 |
-| **Carlito** (the font of the site; Calibri-compatible) | **Carlito Project Authors (Lukasz Dziedzic, Google), SIL Open Font License 1.1** | https://github.com/googlefonts/carlito , licence: `site/static/fonts/OFL.txt` |
 
 Names are taken from the game's own pages and the original mod posts.
 
